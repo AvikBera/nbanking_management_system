@@ -1,0 +1,44 @@
+<%- include("../partials/head") %>
+
+<section class="page-header">
+  <div>
+    <h1>Transaction History</h1>
+    <p class="subtitle">All recorded transactions for account #<%= session.accountNumber %></p>
+  </div>
+  <a href="/dashboard" class="btn btn-secondary">&larr; Dashboard</a>
+</section>
+
+<section class="card">
+  <div class="table-toolbar">
+    <input type="search" class="search-input" data-table-search="txnTable" placeholder="Filter by ID, type, or date...">
+  </div>
+
+  <% if (transactions.length) { %>
+    <div class="table-wrap">
+      <table id="txnTable">
+        <thead>
+          <tr>
+            <th>Transaction ID</th>
+            <th>Type</th>
+            <th class="text-right">Amount</th>
+            <th>Date &amp; Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% transactions.forEach((txn) => { %>
+            <tr>
+              <td>#<%= txn.transaction_id %></td>
+              <td><span class="txn-pill txn-<%= txn.transaction_type.toLowerCase() %>"><%= txn.transaction_type %></span></td>
+              <td class="text-right">₹<%= formatINR(txn.amount) %></td>
+              <td><%= txn.transaction_date %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No transactions found for this account.</p>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

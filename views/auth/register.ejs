@@ -1,0 +1,63 @@
+<%- include("../partials/head") %>
+
+<section class="auth-wrapper">
+  <div class="card auth-card auth-card-wide">
+    <h1>Open a New Account</h1>
+    <p class="subtitle">Create your customer profile and get an instant account number.</p>
+
+    <form method="POST" action="/register" class="form" data-validate-register>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" value="<%= form.name || '' %>" placeholder="e.g. Gurpreet Singh" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" value="<%= form.email || '' %>" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" value="<%= form.phone || '' %>" placeholder="e.g. 9876543215" maxlength="15">
+        </div>
+
+        <div class="form-group">
+          <label for="address">City / Address</label>
+          <input type="text" id="address" name="address" value="<%= form.address || '' %>" placeholder="e.g. Patiala">
+        </div>
+
+        <div class="form-group">
+          <label for="account_type">Account Type *</label>
+          <select id="account_type" name="account_type" required>
+            <option value="Savings" <%= (form.account_type || 'Savings') === 'Savings' ? 'selected' : '' %>>Savings Account</option>
+            <option value="Current" <%= form.account_type === 'Current' ? 'selected' : '' %>>Current Account</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="initial_deposit">Initial Deposit (₹)</label>
+          <input type="number" id="initial_deposit" name="initial_deposit" value="<%= form.initial_deposit || '0' %>" min="0" step="0.01">
+        </div>
+
+        <div class="form-group">
+          <label for="pin">Create PIN (4–6 digits) *</label>
+          <input type="password" id="pin" name="pin" minlength="4" maxlength="6" placeholder="e.g. 1234" required>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm_pin">Confirm PIN *</label>
+          <input type="password" id="confirm_pin" name="confirm_pin" minlength="4" maxlength="6" placeholder="Re-enter PIN" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a href="/">Back to Login</a>
+    </p>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

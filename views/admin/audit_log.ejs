@@ -1,0 +1,48 @@
+<%- include("../partials/head") %>
+
+<section class="page-header">
+  <div>
+    <h1>Transaction Audit Log</h1>
+    <p class="subtitle">Automatically recorded by <code>trg_transaction_audit</code> on every transaction.</p>
+  </div>
+  <a href="/admin" class="btn btn-secondary">&larr; Overview</a>
+</section>
+
+<section class="card">
+  <div class="table-toolbar">
+    <input type="search" class="search-input" data-table-search="auditTable" placeholder="Filter audit entries...">
+  </div>
+
+  <% if (logs.length) { %>
+    <div class="table-wrap">
+      <table id="auditTable">
+        <thead>
+          <tr>
+            <th>Audit ID</th>
+            <th>Txn ID</th>
+            <th>Account #</th>
+            <th>Type</th>
+            <th class="text-right">Amount</th>
+            <th>Logged At</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% logs.forEach((log) => { %>
+            <tr>
+              <td>#<%= log.audit_id %></td>
+              <td>#<%= log.transaction_id %></td>
+              <td><%= log.account_number %></td>
+              <td><span class="txn-pill txn-<%= log.transaction_type.toLowerCase() %>"><%= log.transaction_type %></span></td>
+              <td class="text-right">₹<%= formatINR(log.amount) %></td>
+              <td><%= log.logged_at %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No audit records yet. Perform a deposit, withdrawal, or transfer to see the trigger log entries here.</p>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,29 @@
+<header class="navbar">
+  <div class="nav-container">
+    <a href="<%= session.isAdmin ? '/admin' : (session.accountNumber ? '/dashboard' : '/') %>" class="brand">
+      Patiala Bank
+    </a>
+
+    <nav class="nav-links">
+      <% if (session.isAdmin) { %>
+        <a href="/admin">Overview</a>
+        <a href="/admin/branches">Branches &amp; Staff</a>
+        <a href="/admin/audit">Audit Log</a>
+        <a href="/admin/interest">Monthly Interest</a>
+        <a href="/logout" class="btn-logout">Logout</a>
+      <% } else if (session.accountNumber) { %>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/deposit">Deposit</a>
+        <a href="/withdraw">Withdraw</a>
+        <a href="/transfer">Transfer</a>
+        <a href="/transactions">Transactions</a>
+        <a href="/loans">Loans</a>
+        <a href="/logout" class="btn-logout">Logout</a>
+      <% } else { %>
+        <a href="/">Customer Login</a>
+        <a href="/admin-login">Manager Login</a>
+        <a href="/register" class="btn-nav-primary">Open Account</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

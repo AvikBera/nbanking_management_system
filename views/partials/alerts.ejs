@@ -1,0 +1,7 @@
+<% if (flashes && flashes.length) { %>
+  <div class="flash-list">
+    <% flashes.forEach((item) => { %>
+      <div class="alert alert-<%= item.type %>"><%= item.message %></div>
+    <% }) %>
+  </div>
+<% } %>

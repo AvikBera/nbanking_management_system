@@ -1,0 +1,65 @@
+<%- include("../partials/head") %>
+
+<section class="page-header">
+  <div>
+    <h1>Branches &amp; Staff Directory</h1>
+    <p class="subtitle">Branch headcount and assigned employees.</p>
+  </div>
+  <a href="/admin" class="btn btn-secondary">&larr; Overview</a>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Branch Summary</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Branch Name</th>
+            <th>Location</th>
+            <th class="text-right">Employees</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% branches.forEach((b) => { %>
+            <tr>
+              <td>#<%= b.branch_id %></td>
+              <td><strong><%= b.branch_name %></strong></td>
+              <td><%= b.location %></td>
+              <td class="text-right"><%= b.total_employees %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Employee Roster</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Branch</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% employees.forEach((e) => { %>
+            <tr>
+              <td>#<%= e.employee_id %></td>
+              <td><%= e.employee_name %></td>
+              <td><%= e.designation || '-' %></td>
+              <td><%= e.branch_name %> (<%= e.location %>)</td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<%- include("../partials/footer") %>

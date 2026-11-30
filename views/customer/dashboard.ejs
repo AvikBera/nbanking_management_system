@@ -1,0 +1,76 @@
+<%- include("../partials/head") %>
+
+<section class="page-header">
+  <div>
+    <h1>Welcome, <%= account.name %></h1>
+    <p class="subtitle">Account #<%= account.account_number %> &middot; <%= account.account_type %> Account</p>
+  </div>
+  <span class="badge badge-<%= account.status.toLowerCase() %>"><%= account.status %></span>
+</section>
+
+<section class="stats-grid">
+  <div class="card stat-card">
+    <span class="stat-label">Available Balance</span>
+    <strong class="stat-value">₹<%= formatINR(account.balance) %></strong>
+  </div>
+
+  <div class="card stat-card">
+    <span class="stat-label">Account Type</span>
+    <strong class="stat-value"><%= account.account_type %></strong>
+  </div>
+
+  <div class="card stat-card">
+    <span class="stat-label">Est. Monthly Interest (0.5%)</span>
+    <strong class="stat-value">
+      <%= account.account_type === 'Savings' ? '₹' + formatINR(estimatedInterest) : 'N/A' %>
+    </strong>
+  </div>
+
+  <div class="card stat-card">
+    <span class="stat-label">Last Activity</span>
+    <strong class="stat-value stat-small"><%= account.last_transaction_date || 'No transactions yet' %></strong>
+  </div>
+</section>
+
+<section class="quick-actions">
+  <a href="/deposit" class="btn btn-primary">Deposit Funds</a>
+  <a href="/withdraw" class="btn btn-secondary">Withdraw Funds</a>
+  <a href="/transfer" class="btn btn-secondary">Transfer Money</a>
+  <a href="/loans" class="btn btn-secondary">Loans &amp; EMI</a>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <h2>Recent Transactions</h2>
+    <a href="/transactions" class="link-inline">View All &rarr;</a>
+  </div>
+
+  <% if (transactions.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th class="text-right">Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% transactions.forEach((txn) => { %>
+            <tr>
+              <td>#<%= txn.transaction_id %></td>
+              <td><span class="txn-pill txn-<%= txn.transaction_type.toLowerCase() %>"><%= txn.transaction_type %></span></td>
+              <td class="text-right">₹<%= formatINR(txn.amount) %></td>
+              <td><%= txn.transaction_date %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <p class="empty-state">No transactions recorded yet. Try making a deposit or transfer.</p>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

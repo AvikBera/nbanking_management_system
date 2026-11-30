@@ -1,0 +1,52 @@
+<%- include("../partials/head") %>
+
+<section class="page-header">
+  <div>
+    <h1>Monthly Interest Batch</h1>
+    <p class="subtitle">Credits monthly interest to all active Savings accounts (mirrors <code>apply_monthly_interest</code> cursor).</p>
+  </div>
+  <a href="/admin" class="btn btn-secondary">&larr; Overview</a>
+</section>
+
+<div class="two-col">
+  <section class="card">
+    <h2>Eligible Savings Accounts (<%= savingsAccounts.length %>)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Account #</th>
+            <th>Customer</th>
+            <th class="text-right">Current Balance</th>
+            <th class="text-right">Est. 0.5% Credit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% savingsAccounts.forEach((acc) => { %>
+            <tr>
+              <td>#<%= acc.account_number %></td>
+              <td><%= acc.name %></td>
+              <td class="text-right">₹<%= formatINR(acc.balance) %></td>
+              <td class="text-right">₹<%= formatINR(acc.balance * 0.005) %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Run Interest Credit</h2>
+    <p class="subtitle">Choose the monthly rate percentage and apply it across all active Savings accounts.</p>
+
+    <form method="POST" action="/admin/interest" class="form" data-confirm="Credit monthly interest to all active Savings accounts now?">
+      <div class="form-group">
+        <label for="rate_percent">Monthly Interest Rate (%)</label>
+        <input type="number" id="rate_percent" name="rate_percent" value="<%= defaultRatePct %>" min="0.01" max="25" step="0.01" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Credit Monthly Interest</button>
+    </form>
+  </section>
+</div>
+
+<%- include("../partials/footer") %>

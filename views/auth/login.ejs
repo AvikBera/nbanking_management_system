@@ -1,0 +1,46 @@
+<%- include("../partials/head") %>
+
+<section class="auth-wrapper">
+  <div class="card auth-card">
+    <h1>Customer Login</h1>
+    <p class="subtitle">Sign in using your account number and PIN.</p>
+
+    <form method="POST" action="/" class="form">
+      <div class="form-group">
+        <label for="account_number">Account Number</label>
+        <input
+          type="text"
+          id="account_number"
+          name="account_number"
+          value="<%= prefillAccount %>"
+          placeholder="e.g. 100001"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="pin">PIN</label>
+        <input
+          type="password"
+          id="pin"
+          name="pin"
+          placeholder="Enter your PIN"
+          maxlength="10"
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+    </form>
+
+    <p class="auth-footer">
+      New to Patiala Bank? <a href="/register">Open an account</a>
+    </p>
+
+    <div class="demo-box">
+      <strong>Demo Login:</strong> Account <code>100001</code> &middot; PIN <code>1234</code>
+    </div>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>
